@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sunny Reads 🌟 — Learn to Read!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #fff9f0;
+  --sun: #fbbf24;
+  --sun2: #f59e0b;
+  --rose: #fb7185;
+  --mint: #34d399;
+  --blue: #60a5fa;
+  --violet: #a78bfa;
+  --peach: #fdba74;
+  --text: #1e1b4b;
+  --sub: #6b7280;
+  --card: #ffffff;
+  --shadow: 0 8px 40px rgba(0,0,0,0.1);
+  --r: 28px;
+  --baloo: 'Baloo 2', cursive;
+  --body: 'Nunito', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; min-height: 100vh; overflow-x: hidden; }
+
+body {
+  background: var(--sky);
+  font-family: var(--body);
+  color: var(--text);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ── ANIMATED SKY BG ── */
+.sky-bg {
+  position: fixed; inset: 0;
+  background: linear-gradient(180deg, #fff3d6 0%, #fffbf0 60%, #f0fdf4 100%);
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  background: white;
+  border-radius: 50px;
+  opacity: 0.7;
+  animation: drift linear infinite;
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+.cloud.c1 { width:120px; height:40px; top:8%; animation-duration:28s; animation-delay:-5s; }
+.cloud.c1::before { width:60px; height:60px; top:-30px; left:20px; }
+.cloud.c1::after { width:40px; height:40px; top:-18px; left:55px; }
+.cloud.c2 { width:80px; height:28px; top:15%; animation-duration:35s; animation-delay:-14s; }
+.cloud.c2::before { width:40px; height:40px; top:-22px; left:12px; }
+.cloud.c3 { width:100px; height:34px; top:5%; animation-duration:32s; animation-delay:-22s; }
+.cloud.c3::before { width:50px; height:50px; top:-26px; left:16px; }
+.cloud.c3::after { width:35px; height:35px; top:-16px; left:50px; }
+
+@keyframes drift {
+  from { left: -200px; }
+  to { left: calc(100vw + 200px); }
+}
+
+.sun-circle {
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, #fde68a, #fbbf24 60%, rgba(251,191,36,0) 100%);
+  border-radius: 50%;
+  animation: sunPulse 4s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+  0%,100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+/* ── SCREENS ── */
+.screen { display: none; position: relative; z-index: 2; min-height: 100vh; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ════════════════════════════════════
+   WELCOME SCREEN
+════════════════════════════════════ */
+#welcome {
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.welcome-mascot {
+  font-size: 100px;
+  animation: mascotBounce 2s ease-in-out infinite;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(251,191,36,0.4));
+  margin-bottom: 12px;
+}
+
+@keyframes mascotBounce {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+
+.app-name {
+  font-family: var(--baloo);
+  font-size: clamp(42px, 12vw, 72px);
+  font-weight: 800;
+  background: linear-gradient(135deg, #f59e0b, #fb7185, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 2px 8px rgba(251,191,36,0.3));
+}
+
+.app-tagline {
+  font-family: var(--baloo);
+  font-size: 18px;
+  color: var(--sub);
+  margin-bottom: 36px;
+  font-weight: 600;
+}
+
+.name-prompt {
+  font-family: var(--baloo);
+  font-size: 20px;
+  color: var(--text);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.name-input {
+  font-family: var(--baloo);
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  border: 4px solid var(--sun);
+  border-radius: 20px;
+  padding: 14px 24px;
+  background: white;
+  color: var(--text);
+  outline: none;
+  width: 280px;
+  box-shadow: 0 4px 20px rgba(251,191,36,0.2);
+  transition: all 0.3s;
+  margin-bottom: 28px;
+}
+.name-input:focus { border-color: var(--rose); box-shadow: 0 4px 28px rgba(251,113,133,0.25); }
+
+.btn-start {
+  font-family: var(--baloo);
+  font-size: 24px;
+  font-weight: 800;
+  padding: 18px 52px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--sun), var(--rose));
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(251,191,36,0.4), 0 3px 0 #d97706;
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+.btn-start:hover { transform: translateY(-3px) scale(1.04); }
+.btn-start:active { transform: translateY(2px) scale(0.97); box-shadow: 0 2px 12px rgba(251,191,36,0.3); }
+
+/* ════════════════════════════════════
+   MAIN LEARNING SCREEN
+════════════════════════════════════ */
+#learn { padding-bottom: 24px; }
+
+/* Top bar */
+.topbar {
+  background: white;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  position: sticky; top: 0; z-index: 30;
+}
+
+.topbar-ava { font-size: 28px; }
+
+.topbar-name {
+  font-family: var(--baloo);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.topbar-stars {
+  display: flex;
+  gap: 3px;
+  margin-left: 4px;
+}
+
+.star-icon { font-size: 16px; }
+
+.topbar-level {
+  margin-left: auto;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  color: white;
+  font-family: var(--baloo);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+
+/* Progress dots */
+.progress-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px 8px;
+}
+
+.prog-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  transition: all 0.3s;
+}
+.prog-dot.done { background: var(--mint); transform: scale(1.1); }
+.prog-dot.active { background: var(--sun); transform: scale(1.3); box-shadow: 0 0 0 4px rgba(251,191,36,0.2); }
+
+/* ── LESSON CARD ── */
+.lesson-area {
+  padding: 12px 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Stage labels */
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--baloo);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.stage-pill.phonics { background: #fef3c7; color: #92400e; }
+.stage-pill.blending { background: #ede9fe; color: #5b21b6; }
+.stage-pill.word { background: #ecfdf5; color: #065f46; }
+.stage-pill.sentence { background: #eff6ff; color: #1e40af; }
+
+/* Big letter card */
+.letter-card {
+  background: white;
+  border-radius: 32px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.letter-card.listening { border-color: var(--rose); box-shadow: 0 8px 40px rgba(251,113,133,0.2); }
+.letter-card.success { border-color: var(--mint); box-shadow: 0 8px 40px rgba(52,211,153,0.2); }
+
+.letter-decoration {
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 6px;
+  border-radius: 32px 32px 0 0;
+}
+
+.letter-emoji-big {
+  font-size: 80px;
+  display: block;
+  margin-bottom: 8px;
+  animation: emojiWiggle 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+}
+
+@keyframes emojiWiggle {
+  0%,100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.05); }
+}
+
+.big-letter {
+  font-family: var(--baloo);
+  font-size: clamp(80px, 22vw, 140px);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+  display: block;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.letter-word {
+  font-family: var(--baloo);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sub);
+  margin-bottom: 6px;
+}
+
+.letter-sound-label {
+  font-family: var(--baloo);
+  font-size: 16px;
+  color: var(--sub);
+  font-weight: 600;
+}
+
+/* Word building display */
+.word-display {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+}
+
+.letter-block {
+  width: 64px; height: 72px;
+  background: white;
+  border-radius: 16px;
+  border: 3px solid var(--sun);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--baloo);
+  font-size: 36px;
+  font-weight: 800;
+  box-shadow: 0 4px 16px rgba(251,191,36,0.2), 0 3px 0 #d97706;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.letter-block.highlight {
+  background: var(--sun);
+  color: white;
+  transform: scale(1.15) translateY(-4px);
+}
+
+.letter-block.correct {
+  background: var(--mint);
+  border-color: #059669;
+  color: white;
+  box-shadow: 0 4px 16px rgba(52,211,153,0.3), 0 3px 0 #059669;
+}
+
+/* ── STELLA (AI ASSISTANT) ── */
+.stella-container {
+  background: white;
+  border-radius: 28px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+  border: 3px solid transparent;
+  transition: all 0.3s;
+}
+
+.stella-container.speaking { border-color: var(--violet); box-shadow: 0 8px 40px rgba(167,139,250,0.2); }
+
+.stella-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.stella-avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fde68a, #fbbf24);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  box-shadow: 0 4px 16px rgba(251,191,36,0.3);
+  border: 3px solid white;
+  flex-shrink: 0;
+}
+
+.stella-speaking-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 3px solid var(--violet);
+  opacity: 0;
+  animation: none;
+}
+
+.stella-container.speaking .stella-speaking-ring {
+  opacity: 1;
+  animation: speakPulse 1s ease-in-out infinite;
+}
+
+@keyframes speakPulse {
+  0%,100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.12); opacity: 0.3; }
+}
+
+.stella-bubble {
+  flex: 1;
+}
+
+.stella-name {
+  font-family: var(--baloo);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--violet);
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.stella-text {
+  font-family: var(--baloo);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.stella-text .emphasis {
+  color: var(--rose);
+  font-size: 22px;
+}
+
+/* Sound wave animation */
+.sound-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 8px;
+  height: 24px;
+}
+
+.wave-bar {
+  width: 4px;
+  background: var(--violet);
+  border-radius: 2px;
+  animation: wave 0.8s ease-in-out infinite;
+}
+.wave-bar:nth-child(1) { animation-delay: 0s; height: 8px; }
+.wave-bar:nth-child(2) { animation-delay: 0.1s; height: 16px; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s; height: 22px; }
+.wave-bar:nth-child(4) { animation-delay: 0.3s; height: 16px; }
+.wave-bar:nth-child(5) { animation-delay: 0.4s; height: 10px; }
+
+@keyframes wave {
+  0%,100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+/* ── ACTION BUTTONS ── */
+.action-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-hear {
+  flex: 1;
+  min-width: 140px;
+  font-family: var(--baloo);
+  font-size: 18px;
+  font-weight: 800;
+  padding: 16px 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1), 0 3px 0 rgba(0,0,0,0.15);
+}
+
+.btn-hear:active { transform: translateY(2px); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+.btn-hear.hear {
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  color: white;
+}
+.btn-hear.hear:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 24px rgba(167,139,250,0.4); }
+
+.btn-hear.speak {
+  background: linear-gradient(135deg, var(--rose), var(--peach));
+  color: white;
+}
+.btn-hear.speak:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 24px rgba(251,113,133,0.4); }
+.btn-hear.speak.recording {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  animation: recordPulse 1.2s ease-in-out infinite;
+}
+@keyframes recordPulse {
+  0%,100% { box-shadow: 0 4px 16px rgba(239,68,68,0.4); }
+  50% { box-shadow: 0 4px 32px rgba(239,68,68,0.7), 0 0 0 8px rgba(239,68,68,0.15); }
+}
+
+/* ── FEEDBACK DISPLAY ── */
+.feedback-area {
+  border-radius: 24px;
+  padding: 18px 20px;
+  text-align: center;
+  margin-bottom: 14px;
+  display: none;
+  animation: feedbackPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.feedback-area.show { display: block; }
+.feedback-area.great { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 3px solid var(--mint); }
+.feedback-area.tryagain { background: linear-gradient(135deg, #fff7ed, #fef3c7); border: 3px solid var(--sun); }
+
+@keyframes feedbackPop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.feedback-emoji { font-size: 48px; display: block; margin-bottom: 6px; }
+.feedback-msg {
+  font-family: var(--baloo);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* ── NEXT BUTTON ── */
+.btn-next {
+  width: 100%;
+  font-family: var(--baloo);
+  font-size: 22px;
+  font-weight: 800;
+  padding: 18px;
+  border-radius: 20px;
+  border: none;
+  background: linear-gradient(135deg, var(--mint), #059669);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(52,211,153,0.4), 0 3px 0 #059669;
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  display: none;
+}
+.btn-next.show { display: block; }
+.btn-next:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(52,211,153,0.5); }
+
+/* ── STAR CELEBRATION ── */
+#starCelebration {
+  display: none;
+  position: fixed; inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  align-items: center;
+  justify-content: center;
+}
+#starCelebration.show { display: flex; }
+
+.big-star-burst {
+  font-size: 120px;
+  animation: starBurst 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+@keyframes starBurst {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  60% { transform: scale(1.3) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.float-star {
+  position: absolute;
+  font-size: 32px;
+  animation: floatAway 1.5s ease-out forwards;
+}
+@keyframes floatAway {
+  0% { transform: translateY(0) scale(0.5); opacity: 1; }
+  100% { transform: translateY(-200px) scale(1.2); opacity: 0; }
+}
+
+/* ── LETTER CHOICE GAME ── */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.choice-btn {
+  background: white;
+  border: 4px solid var(--sun);
+  border-radius: 22px;
+  padding: 16px 12px;
+  cursor: pointer;
+  font-family: var(--baloo);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 3px 0 #d97706;
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.choice-btn:hover { transform: translateY(-4px) scale(1.03); }
+.choice-btn.correct-choice { border-color: var(--mint); background: #ecfdf5; box-shadow: 0 4px 20px rgba(52,211,153,0.3); }
+.choice-btn.wrong-choice { border-color: var(--rose); background: #fff1f2; animation: shake 0.4s ease; }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.choice-emoji { font-size: 40px; }
+
+/* ── TRACING HINTS ── */
+.trace-hint {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.trace-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--sun);
+  opacity: 0.3;
+  animation: traceBlink 1.5s ease-in-out infinite;
+}
+.trace-dot:nth-child(2) { animation-delay: 0.2s; }
+.trace-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes traceBlink {
+  0%,100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+/* ── PERMISSION OVERLAY ── */
+.permission-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.permission-overlay.show { display: flex; }
+.permission-box {
+  background: white;
+  border-radius: 28px;
+  padding: 32px 24px;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+  animation: popUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.perm-emoji { font-size: 60px; display: block; margin-bottom: 12px; }
+.perm-title { font-family: var(--baloo); font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.perm-msg { font-size: 15px; font-weight: 600; color: var(--sub); line-height: 1.6; margin-bottom: 20px; }
+.btn-allow {
+  font-family: var(--baloo);
+  font-size: 18px;
+  font-weight: 800;
+  padding: 14px 32px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, var(--rose), var(--sun));
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(251,113,133,0.3);
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.btn-skip {
+  font-family: var(--baloo);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sub);
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* ── REWARD SCREEN ── */
+#reward {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.reward-confetti {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cf-piece {
+  position: absolute;
+  top: -20px;
+  animation: cfFall linear infinite;
+  border-radius: 3px;
+}
+@keyframes cfFall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+.reward-mascot { font-size: 100px; display: block; margin-bottom: 16px; animation: mascotBounce 1.5s ease-in-out infinite; }
+.reward-title {
+  font-family: var(--baloo);
+  font-size: clamp(32px, 9vw, 56px);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--sun), var(--rose), var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+.reward-msg { font-family: var(--baloo); font-size: 20px; font-weight: 700; color: var(--sub); margin-bottom: 28px; line-height: 1.5; }
+
+.stars-row { display: flex; justify-content: center; gap: 12px; margin-bottom: 28px; }
+.big-award-star { font-size: 52px; animation: starSpin 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+.big-award-star:nth-child(1) { animation-delay: 0.1s; }
+.big-award-star:nth-child(2) { animation-delay: 0.25s; }
+.big-award-star:nth-child(3) { animation-delay: 0.4s; }
+@keyframes starSpin {
+  from { transform: scale(0) rotate(-180deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.btn-playagain {
+  font-family: var(--baloo);
+  font-size: 22px;
+  font-weight: 800;
+  padding: 18px 48px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--sun), var(--rose));
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(251,191,36,0.4);
+  transition: all 0.2s;
+}
+.btn-playagain:hover { transform: scale(1.05); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 400px) {
+  .big-letter { font-size: 70px; }
+  .letter-emoji-big { font-size: 64px; }
+  .stella-text { font-size: 16px; }
+  .choice-btn { font-size: 24px; padding: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sky background -->
+<div class="sky-bg">
+  <div class="sun-circle"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+</div>
+
+<!-- ══ WELCOME SCREEN ══ -->
+<div id="welcome" class="screen active">
+  <span class="welcome-mascot">🦋</span>
+  <div class="app-name">Sunny Reads!</div>
+  <div class="app-tagline">Learning to read is fun! 🌟</div>
+
+  <div class="name-prompt">What's your name, little reader?</div>
+  <input id="childName" class="name-input" type="text" placeholder="My name is..." maxlength="16" autocomplete="off">
+
+  <button class="btn-start" onclick="startApp()">Let's Learn! 🚀</button>
+</div>
+
+<!-- ══ MAIN LEARNING SCREEN ══ -->
+<div id="learn" class="screen">
+  <div class="topbar">
+    <div class="topbar-ava" id="topAva">🦋</div>
+    <div>
+      <div class="topbar-name" id="topName">Reader</div>
+      <div class="topbar-stars" id="topStars"></div>
+    </div>
+    <div class="topbar-level" id="topLevel">Lesson 1</div>
+  </div>
+
+  <div class="progress-row" id="progressRow"></div>
+
+  <div class="lesson-area" id="lessonArea">
+    <!-- Dynamic content inserted here -->
+  </div>
+</div>
+
+<!-- ══ REWARD SCREEN ══ -->
+<div id="reward" class="screen">
+  <div class="reward-confetti" id="rewardConfetti"></div>
+  <span class="reward-mascot">🦋</span>
+  <div class="reward-title" id="rewardTitle">Amazing!</div>
+  <div class="stars-row">
+    <span class="big-award-star">⭐</span>
+    <span class="big-award-star">⭐</span>
+    <span class="big-award-star">⭐</span>
+  </div>
+  <div class="reward-msg" id="rewardMsg">You're a superstar reader!</div>
+  <button class="btn-playagain" onclick="nextLesson()">More Letters! ➡️</button>
+</div>
+
+<!-- ══ STAR CELEBRATION ══ -->
+<div id="starCelebration"></div>
+
+<!-- ══ PERMISSION OVERLAY ══ -->
+<div class="permission-overlay" id="permOverlay">
+  <div class="permission-box">
+    <span class="perm-emoji">🎤</span>
+    <div class="perm-title">Let Stella Hear You!</div>
+    <div class="perm-msg">Stella the butterfly needs your microphone so she can hear you say the letters. Ask a grown-up to help!</div>
+    <button class="btn-allow" onclick="requestMic()">Yes, Let Her Listen! 🎤</button>
+    <button class="btn-skip" onclick="skipMic()">Skip for now</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   CURRICULUM DATA
+═══════════════════════════════════════ */
+const LESSONS = [
+  // ── Stage 1: Individual Letter Sounds ──
+  {
+    type: 'phonics',
+    letter: 'A', emoji: '🍎', word: 'Apple',
+    sound: 'aah', fullSound: 'The letter A makes the "aah" sound, like in Apple!',
+    color: '#ef4444',
+    teach: 'Listen to me say it: "aah"! Now you try! Say "aah" like this: open your mouth wide and say "aah"!',
+    choices: [
+      {letter:'A', emoji:'🍎', word:'Apple', correct:true},
+      {letter:'B', emoji:'🐝', word:'Bee', correct:false},
+      {letter:'C', emoji:'🐱', word:'Cat', correct:false},
+      {letter:'D', emoji:'🐶', word:'Dog', correct:false},
+    ]
+  },
+  {
+    type: 'phonics',
+    letter: 'B', emoji: '🐝', word: 'Bee',
+    sound: 'buh', fullSound: 'The letter B makes the "buh" sound, like in Bee!',
+    color: '#f59e0b',
+    teach: 'Put your lips together and pop them open! "Buh!" Like a balloon going POP!',
+    choices: [
+      {letter:'A', emoji:'🍎', word:'Apple', correct:false},
+      {letter:'B', emoji:'🐝', word:'Bee', correct:true},
+      {letter:'C', emoji:'🐱', word:'Cat', correct:false},
+      {letter:'D', emoji:'🐶', word:'Dog', correct:false},
+    ]
+  },
+  {
+    type: 'phonics',
+    letter: 'C', emoji: '🐱', word: 'Cat',
+    sound: 'kuh', fullSound: 'The letter C makes the "kuh" sound, like in Cat!',
+    color: '#f97316',
+    teach: 'Make a little cough sound in the back of your throat! "Kuh!" Like a cat going "Kuh!"',
+    choices: [
+      {letter:'C', emoji:'🐱', word:'Cat', correct:true},
+      {letter:'B', emoji:'🐝', word:'Bee', correct:false},
+      {letter:'D', emoji:'🐶', word:'Dog', correct:false},
+      {letter:'A', emoji:'🍎', word:'Apple', correct:false},
+    ]
+  },
+  {
+    type: 'phonics',
+    letter: 'D', emoji: '🐶', word: 'Dog',
+    sound: 'duh', fullSound: 'The letter D makes the "duh" sound, like in Dog!',
+    color: '#8b5cf6',
+    teach: 'Touch the tip of your tongue to the roof of your mouth and say "Duh!" Like a drum going "Duh duh duh!"',
+    choices: [
+      {letter:'A', emoji:'🍎', word:'Apple', correct:false},
+      {letter:'D', emoji:'🐶', word:'Dog', correct:true},
+      {letter:'B', emoji:'🐝', word:'Bee', correct:false},
+      {letter:'E', emoji:'🥚', word:'Egg', correct:false},
+    ]
+  },
+  {
+    type: 'phonics',
+    letter: 'E', emoji: '🥚', word: 'Egg',
+    sound: 'eh', fullSound: 'The letter E makes the "eh" sound, like in Egg!',
+    color: '#10b981',
+    teach: 'Open your mouth a little and say "Eh!" Like when you say "Egg" — "Eh-gg"!',
+    choices: [
+      {letter:'E', emoji:'🥚', word:'Egg', correct:true},
+      {letter:'F', emoji:'🐸', word:'Frog', correct:false},
+      {letter:'B', emoji:'🐝', word:'Bee', correct:false},
+      {letter:'C', emoji:'🐱', word:'Cat', correct:false},
+    ]
+  },
+  {
+    type: 'phonics',
+    letter: 'F', emoji: '🐸', word: 'Frog',
+    sound: 'fff', fullSound: 'The letter F makes the "fff" sound, like in Frog!',
+    color: '#3b82f6',
+    teach: 'Bite your bottom lip gently and blow air out! "Ffff!" Like the wind blowing leaves!',
+    choices: [
+      {letter:'F', emoji:'🐸', word:'Frog', correct:true},
+      {letter:'G', emoji:'🦒', word:'Giraffe', correct:false},
+      {letter:'E', emoji:'🥚', word:'Egg', correct:false},
+      {letter:'H', emoji:'🏠', word:'House', correct:false},
+    ]
+  },
+  // ── Stage 2: Blending (simple CVC words) ──
+  {
+    type: 'blend',
+    word: 'CAT', letters: ['C','A','T'],
+    emojis: ['🐱','🍎','🌴'],
+    sounds: ['kuh','aah','tuh'],
+    fullWord: 'CAT',
+    emoji: '🐱',
+    color: '#f97316',
+    teach: 'Let\'s put sounds together to make a word! "Kuh" + "Aah" + "Tuh" = CAT! 🐱',
+    meaning: 'A CAT says Meow!'
+  },
+  {
+    type: 'blend',
+    word: 'DOG', letters: ['D','O','G'],
+    emojis: ['🐶','🔵','🌿'],
+    sounds: ['duh','oh','guh'],
+    fullWord: 'DOG',
+    emoji: '🐶',
+    color: '#8b5cf6',
+    teach: '"Duh" + "Oh" + "Guh" = DOG! 🐶 Can you say it? D-O-G, DOG!',
+    meaning: 'A DOG says Woof!'
+  },
+  {
+    type: 'blend',
+    word: 'BIG', letters: ['B','I','G'],
+    emojis: ['🐝','🦋','🌿'],
+    sounds: ['buh','ih','guh'],
+    fullWord: 'BIG',
+    emoji: '🐘',
+    color: '#f59e0b',
+    teach: '"Buh" + "Ih" + "Guh" = BIG! 🐘 Like a BIG elephant!',
+    meaning: 'BIG means very large!'
+  },
+  // ── Stage 3: Simple sentences ──
+  {
+    type: 'sentence',
+    sentence: 'The cat sat.',
+    words: ['The','cat','sat.'],
+    emoji: '🐱',
+    color: '#ec4899',
+    teach: 'Now let\'s read a whole sentence! Point to each word as I say it. "The... cat... sat."',
+    meaning: 'The cat found a cozy spot to sit!'
+  },
+  {
+    type: 'sentence',
+    sentence: 'A big dog.',
+    words: ['A','big','dog.'],
+    emoji: '🐶',
+    color: '#8b5cf6',
+    teach: 'Point and read with me! "A... big... dog." You\'re reading a real sentence!',
+    meaning: 'There is a big fluffy dog!'
+  },
+];
+
+/* ═══════════════════════════════════════
+   APP STATE
+═══════════════════════════════════════ */
+let state = JSON.parse(localStorage.getItem('sunnyReads') || 'null') || {
+  name: '',
+  lessonIdx: 0,
+  stars: 0,
+  micEnabled: false,
+  completedLessons: []
+};
+
+let synth = window.speechSynthesis || null;
+let recognition = null;
+let isRecording = false;
+let currentStep = 0; // 0=intro, 1=teach, 2=practice, 3=game
+let hasMic = false;
+let stellaSpeaking = false;
+
+function save() { localStorage.setItem('sunnyReads', JSON.stringify(state)); }
+
+/* ═══════════════════════════════════════
+   SPEECH SYNTHESIS (Stella's voice)
+═══════════════════════════════════════ */
+function stellaSay(text, onDone) {
+  if (!synth) synth = window.speechSynthesis || null;
+  if (!synth) { if (onDone) onDone(); return; }
+  try { synth.cancel(); } catch(e) {}
+  stellaSpeaking = true;
+  setStellaState(true);
+
+  const doSpeak = () => {
+    try {
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.rate = 0.78;
+      utt.pitch = 1.35;
+      utt.volume = 1;
+      const voices = (synth.getVoices ? synth.getVoices() : []);
+      const female = voices.find(v =>
+        v.name.toLowerCase().includes('female') ||
+        v.name.toLowerCase().includes('samantha') ||
+        v.name.toLowerCase().includes('karen') ||
+        v.name.toLowerCase().includes('victoria') ||
+        v.name.toLowerCase().includes('zira') ||
+        v.name.toLowerCase().includes('google uk english female')
+      );
+      if (female) utt.voice = female;
+      utt.onend = () => { stellaSpeaking = false; setStellaState(false); if (onDone) onDone(); };
+      utt.onerror = () => { stellaSpeaking = false; setStellaState(false); if (onDone) onDone(); };
+      synth.speak(utt);
+    } catch(e) {
+      stellaSpeaking = false; setStellaState(false); if (onDone) onDone();
+    }
+  };
+
+  const voices = (synth.getVoices ? synth.getVoices() : []);
+  if (voices.length === 0 && synth.onvoiceschanged !== undefined) {
+    let fired = false;
+    synth.onvoiceschanged = () => { if (!fired) { fired = true; synth.onvoiceschanged = null; doSpeak(); } };
+    setTimeout(() => { if (!fired) { fired = true; doSpeak(); } }, 1500);
+  } else {
+    doSpeak();
+  }
+}
+
+function setStellaState(speaking) {
+  const sc = document.querySelector('.stella-container');
+  const sw = document.querySelector('.sound-wave');
+  if (sc) sc.classList.toggle('speaking', speaking);
+  if (sw) sw.style.display = speaking ? 'flex' : 'none';
+}
+
+/* ═══════════════════════════════════════
+   SPEECH RECOGNITION (Hearing child)
+═══════════════════════════════════════ */
+function initRecognition() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return false;
+  recognition = new SR();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.lang = 'en-US';
+  recognition.maxAlternatives = 5;
+  return true;
+}
+
+async function requestMic() {
+  try {
+    await navigator.mediaDevices.getUserMedia({ audio: true });
+    hasMic = initRecognition();
+    state.micEnabled = hasMic;
+    save();
+    document.getElementById('permOverlay').classList.remove('show');
+    stellaSay("Great! Now I can hear you! Let's learn together!", () => {
+      loadLesson(state.lessonIdx);
+    });
+  } catch(e) {
+    skipMic();
+  }
+}
+
+function skipMic() {
+  hasMic = false;
+  document.getElementById('permOverlay').classList.remove('show');
+  loadLesson(state.lessonIdx);
+}
+
+/* ═══════════════════════════════════════
+   START APP
+═══════════════════════════════════════ */
+function startApp() {
+  const name = document.getElementById('childName').value.trim() || 'Friend';
+  state.name = name;
+  save();
+  showScreen('learn');
+
+  // Wait for voices to load
+  setTimeout(() => {
+    document.getElementById('permOverlay').classList.add('show');
+  }, 300);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ═══════════════════════════════════════
+   LOAD LESSON
+═══════════════════════════════════════ */
+function loadLesson(idx) {
+  if (idx >= LESSONS.length) {
+    showReward('all');
+    return;
+  }
+
+  const lesson = LESSONS[idx];
+  currentStep = 0;
+
+  // Update topbar
+  document.getElementById('topName').textContent = state.name;
+  updateStars();
+  document.getElementById('topLevel').textContent = `Lesson ${idx + 1}`;
+
+  // Progress dots
+  const prog = document.getElementById('progressRow');
+  prog.innerHTML = '';
+  LESSONS.forEach((l, i) => {
+    const dot = document.createElement('div');
+    dot.className = `prog-dot ${i < idx ? 'done' : i === idx ? 'active' : ''}`;
+    prog.appendChild(dot);
+  });
+
+  // Render lesson
+  if (lesson.type === 'phonics') renderPhonics(lesson);
+  else if (lesson.type === 'blend') renderBlend(lesson);
+  else if (lesson.type === 'sentence') renderSentence(lesson);
+}
+
+function updateStars() {
+  const row = document.getElementById('topStars');
+  row.innerHTML = '';
+  for (let i = 0; i < Math.min(state.stars, 10); i++) {
+    const s = document.createElement('span');
+    s.className = 'star-icon';
+    s.textContent = '⭐';
+    row.appendChild(s);
+  }
+}
+
+/* ═══════════════════════════════════════
+   PHONICS LESSON RENDERER
+═══════════════════════════════════════ */
+function renderPhonics(lesson) {
+  const area = document.getElementById('lessonArea');
+  area.innerHTML = `
+    <div class="stage-pill phonics">🔤 Letter Sounds</div>
+
+    <div class="letter-card" id="mainCard">
+      <div class="letter-decoration" style="background:linear-gradient(90deg,${lesson.color},${lesson.color}88)"></div>
+      <span class="letter-emoji-big">${lesson.emoji}</span>
+      <span class="big-letter" style="color:${lesson.color}">${lesson.letter}</span>
+      <div class="letter-word">${lesson.word}</div>
+      <div class="letter-sound-label">says <strong>"${lesson.sound}"</strong></div>
+    </div>
+
+    <div class="stella-container" id="stellaBox">
+      <div class="stella-avatar-wrap">
+        <div class="stella-avatar">🦋</div>
+        <div class="stella-speaking-ring"></div>
+      </div>
+      <div class="stella-bubble">
+        <div class="stella-name">✨ STELLA</div>
+        <div class="stella-text" id="stellaText">Hi ${state.name}! Let me tell you about this letter!</div>
+        <div class="sound-wave" style="display:none">
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-hear hear" onclick="hearLetter()" id="btnHear">
+        🔊 Hear It!
+      </button>
+      <button class="btn-hear speak" onclick="trySpeak()" id="btnSpeak">
+        🎤 Say It!
+      </button>
+    </div>
+
+    <div class="feedback-area" id="feedbackArea">
+      <span class="feedback-emoji" id="feedbackEmoji">🌟</span>
+      <div class="feedback-msg" id="feedbackMsg">Amazing!</div>
+    </div>
+
+    <div id="gameSection" style="display:none">
+      <div class="stage-pill phonics" style="margin-top:8px">🎮 Which letter is this?</div>
+      <div class="stella-container" id="stellaGame">
+        <div class="stella-avatar-wrap">
+          <div class="stella-avatar">🦋</div>
+        </div>
+        <div class="stella-bubble">
+          <div class="stella-name">✨ STELLA</div>
+          <div class="stella-text">Find the letter <span class="emphasis">${lesson.letter}</span> for <strong>${lesson.word}</strong>!</div>
+        </div>
+      </div>
+      <div class="choice-grid" id="choiceGrid"></div>
+    </div>
+
+    <button class="btn-next" id="btnNext" onclick="completeLesson()">
+      Next Letter! ➡️
+    </button>
+  `;
+
+  // Auto-start with Stella speaking
+  setTimeout(() => {
+    updateStellaText(lesson.fullSound);
+    stellaSay(
+      `Hi ${state.name}! This is the letter ${lesson.letter}. ${lesson.fullSound}. ${lesson.teach}`,
+      () => { showActionButtons(); }
+    );
+  }, 400);
+}
+
+function showActionButtons() {
+  document.getElementById('btnHear').style.display = 'flex';
+  document.getElementById('btnSpeak').style.display = hasMic ? 'flex' : 'none';
+}
+
+function hearLetter() {
+  const lesson = LESSONS[state.lessonIdx];
+  updateStellaText(`Listen... "${lesson.sound}"! Now you try!`);
+  stellaSay(
+    `Listen carefully! The letter ${lesson.letter} says... ${lesson.sound}! ${lesson.sound}! ${lesson.sound}! Can you say that with me?`,
+    () => {
+      if (!hasMic) {
+        // No mic — just show game after hearing
+        setTimeout(showGame, 500);
+      }
+    }
+  );
+}
+
+function trySpeak() {
+  if (!hasMic || !recognition) {
+    showFeedback(true, "🌟", "Great job trying! Keep practicing!");
+    setTimeout(showGame, 1800);
+    return;
+  }
+
+  const lesson = LESSONS[state.lessonIdx];
+  const btn = document.getElementById('btnSpeak');
+  if (isRecording) { stopRecording(); return; }
+
+  isRecording = true;
+  btn.classList.add('recording');
+  btn.textContent = '⏹️ I\'m Listening...';
+  updateStellaText(`I\'m listening! Say "${lesson.sound}"! You can do it! 🎤`);
+
+  const card = document.getElementById('mainCard');
+  card.classList.add('listening');
+
+  recognition.onresult = (e) => {
+    isRecording = false;
+    btn.classList.remove('recording');
+    btn.textContent = '🎤 Say It!';
+    card.classList.remove('listening');
+
+    const heard = Array.from(e.results[0])
+      .map(r => r.transcript.toLowerCase().trim())
+      .join(' ');
+
+    evaluateSpeech(heard, lesson);
+  };
+
+  recognition.onerror = () => {
+    isRecording = false;
+    btn.classList.remove('recording');
+    btn.textContent = '🎤 Say It!';
+    card.classList.remove('listening');
+    showFeedback(false, "💛", "I didn't quite hear that — let's try again!");
+    updateStellaText("Let me hear you again! Say it nice and loud!");
+  };
+
+  recognition.onend = () => {
+    isRecording = false;
+    if (btn) { btn.classList.remove('recording'); btn.textContent = '🎤 Say It!'; }
+    if (card) card.classList.remove('listening');
+  };
+
+  try { recognition.start(); } catch(e) {}
+}
+
+function stopRecording() {
+  if (recognition) recognition.stop();
+  isRecording = false;
+}
+
+function evaluateSpeech(heard, lesson) {
+  const target = lesson.sound.toLowerCase();
+  const letter = lesson.letter.toLowerCase();
+  const word = lesson.word.toLowerCase();
+
+  // Check if speech contains the letter sound or word
+  const success = heard.includes(target) ||
+                  heard.includes(letter) ||
+                  heard.includes(word) ||
+                  heard.length > 0; // Toddlers get credit for trying!
+
+  if (success) {
+    showFeedback(true, "🌟", `Wonderful, ${state.name}! You said it!`);
+    state.stars++;
+    save();
+    updateStars();
+    triggerStarCelebration();
+    updateStellaText(`Yes!! You said "${lesson.sound}"! That's exactly right! You're amazing!`);
+    stellaSay(`Yes! Amazing job, ${state.name}! You said the ${lesson.letter} sound perfectly! You are such a great reader!`, () => {
+      setTimeout(showGame, 1000);
+    });
+  } else {
+    showFeedback(false, "💛", "Good try! Let's try one more time!");
+    updateStellaText(`Good try! I'll say it again — "${lesson.sound}" — now you copy me!`);
+    stellaSay(`Good try! Let's do it together. Say "${lesson.sound}" with me. Ready? ${lesson.sound}!`);
+  }
+}
+
+function showGame() {
+  const lesson = LESSONS[state.lessonIdx];
+  const gameSection = document.getElementById('gameSection');
+  if (!gameSection) return;
+  gameSection.style.display = 'block';
+
+  // Shuffle choices
+  const choices = [...lesson.choices].sort(() => Math.random() - 0.5);
+  const grid = document.getElementById('choiceGrid');
+  grid.innerHTML = '';
+  choices.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-emoji">${c.emoji}</span><strong>${c.letter}</strong><small>${c.word}</small>`;
+    btn.onclick = () => handleChoice(c.correct, btn, lesson);
+    grid.appendChild(btn);
+  });
+
+  stellaSay(`Now let's play a game! Can you find the letter ${lesson.letter}? Look at the pictures and tap the right one!`);
+  updateStellaText(`Can you find the letter ${lesson.letter}? Tap the right one!`);
+}
+
+function handleChoice(correct, btn, lesson) {
+  const grid = document.getElementById('choiceGrid');
+  const allBtns = grid.querySelectorAll('.choice-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  if (correct) {
+    btn.classList.add('correct-choice');
+    showFeedback(true, "🎉", "YOU FOUND IT! Amazing!");
+    state.stars++;
+    save();
+    updateStars();
+    triggerStarCelebration();
+    stellaSay(`YES! You found the letter ${lesson.letter}! You are SO smart, ${state.name}! I'm so proud of you!`, () => {
+      document.getElementById('btnNext').classList.add('show');
+    });
+    updateStellaText(`YES! That's the letter ${lesson.letter}! You found it! 🎉`);
+  } else {
+    btn.classList.add('wrong-choice');
+    showFeedback(false, "💛", "Oops! Try again!");
+    allBtns.forEach(b => b.disabled = false);
+    btn.disabled = true;
+    stellaSay(`Not quite! Look for the letter ${lesson.letter} — it looks like this! Try another one!`);
+    updateStellaText(`Not that one! Look for ${lesson.letter}. Try again — you can do it!`);
+  }
+}
+
+/* ═══════════════════════════════════════
+   BLEND LESSON RENDERER
+═══════════════════════════════════════ */
+function renderBlend(lesson) {
+  const area = document.getElementById('lessonArea');
+  const blocksHTML = lesson.letters.map((l, i) =>
+    `<div class="letter-block" id="block${i}">${l}</div>`
+  ).join('');
+
+  area.innerHTML = `
+    <div class="stage-pill blending">🔗 Building Words</div>
+
+    <div class="letter-card" id="mainCard">
+      <div class="letter-decoration" style="background:linear-gradient(90deg,${lesson.color},${lesson.color}88)"></div>
+      <span class="letter-emoji-big">${lesson.emoji}</span>
+      <div class="word-display">${blocksHTML}</div>
+      <div class="letter-word" style="font-size:28px;color:${lesson.color}">${lesson.word}</div>
+      <div class="letter-sound-label">${lesson.meaning}</div>
+    </div>
+
+    <div class="stella-container" id="stellaBox">
+      <div class="stella-avatar-wrap">
+        <div class="stella-avatar">🦋</div>
+        <div class="stella-speaking-ring"></div>
+      </div>
+      <div class="stella-bubble">
+        <div class="stella-name">✨ STELLA</div>
+        <div class="stella-text" id="stellaText">Let's blend sounds together!</div>
+        <div class="sound-wave" style="display:none">
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-hear hear" onclick="hearWord()">🔊 Hear the Word!</button>
+      <button class="btn-hear speak" onclick="tryWord()" id="btnSpeak" ${!hasMic?'style="display:none"':''}>🎤 Say the Word!</button>
+    </div>
+
+    <div class="feedback-area" id="feedbackArea">
+      <span class="feedback-emoji" id="feedbackEmoji">🌟</span>
+      <div class="feedback-msg" id="feedbackMsg">Amazing!</div>
+    </div>
+
+    <button class="btn-next" id="btnNext" onclick="completeLesson()">Next! ➡️</button>
+  `;
+
+  // Animate letters appearing
+  lesson.letters.forEach((l, i) => {
+    setTimeout(() => {
+      const block = document.getElementById(`block${i}`);
+      if (block) {
+        block.classList.add('highlight');
+        setTimeout(() => block.classList.remove('highlight'), 600);
+      }
+    }, i * 500);
+  });
+
+  setTimeout(() => {
+    updateStellaText(lesson.teach);
+    stellaSay(
+      `${lesson.teach} Let's say the sounds slowly: ${lesson.sounds.join('... ')}... ${lesson.word}! Try to say it with me!`,
+      () => { document.getElementById('btnNext').classList.add('show'); }
+    );
+  }, lesson.letters.length * 500 + 300);
+}
+
+function hearWord() {
+  const lesson = LESSONS[state.lessonIdx];
+  // Animate blocks one by one
+  lesson.letters.forEach((l, i) => {
+    setTimeout(() => {
+      const block = document.getElementById(`block${i}`);
+      if (block) {
+        block.classList.add('highlight');
+        setTimeout(() => { block.classList.remove('highlight'); block.classList.add('correct'); }, 400);
+      }
+    }, i * 600);
+  });
+  stellaSay(
+    `Listen! ${lesson.sounds.join('... ')}... ${lesson.word}! ${lesson.word}! ${lesson.meaning}`,
+    () => {}
+  );
+  updateStellaText(`Hear each sound: ${lesson.sounds.join(' + ')} = ${lesson.word}!`);
+}
+
+function tryWord() {
+  if (!hasMic || !recognition) {
+    showFeedback(true, "🌟", "Great try! Keep practicing!");
+    document.getElementById('btnNext').classList.add('show');
+    return;
+  }
+  const lesson = LESSONS[state.lessonIdx];
+  const btn = document.getElementById('btnSpeak');
+  if (isRecording) { stopRecording(); return; }
+
+  isRecording = true;
+  btn.classList.add('recording');
+  btn.textContent = '⏹️ Listening...';
+  updateStellaText(`Say the word "${lesson.word}"! I'm ready to hear you!`);
+
+  recognition.onresult = (e) => {
+    isRecording = false;
+    btn.classList.remove('recording');
+    btn.textContent = '🎤 Say the Word!';
+    const heard = Array.from(e.results[0]).map(r => r.transcript.toLowerCase()).join(' ');
+    const ok = heard.includes(lesson.word.toLowerCase()) || heard.length > 0;
+    if (ok) {
+      showFeedback(true, "🎉", `You said ${lesson.word}! SUPERSTAR!`);
+      state.stars++;
+      save();
+      updateStars();
+      triggerStarCelebration();
+      stellaSay(`YES! You said "${lesson.word}"! That's incredible, ${state.name}! You just read a real word!`, () => {
+        document.getElementById('btnNext').classList.add('show');
+      });
+    } else {
+      showFeedback(false, "💛", "Try one more time! You can do it!");
+      stellaSay(`Let's try again! Say "${lesson.word}" with me!`);
+    }
+  };
+  recognition.onerror = () => {
+    isRecording = false;
+    btn.classList.remove('recording');
+    btn.textContent = '🎤 Say the Word!';
+    document.getElementById('btnNext').classList.add('show');
+  };
+  recognition.onend = () => {
+    isRecording = false;
+    if (btn) { btn.classList.remove('recording'); btn.textContent = '🎤 Say the Word!'; }
+  };
+  try { recognition.start(); } catch(e) {}
+}
+
+/* ═══════════════════════════════════════
+   SENTENCE LESSON RENDERER
+═══════════════════════════════════════ */
+function renderSentence(lesson) {
+  const area = document.getElementById('lessonArea');
+  const wordsHTML = lesson.words.map((w, i) =>
+    `<div class="letter-block" id="word${i}" style="width:auto;min-width:72px;padding:0 12px;font-size:24px;">${w}</div>`
+  ).join('');
+
+  area.innerHTML = `
+    <div class="stage-pill sentence">📖 Reading!</div>
+
+    <div class="letter-card" id="mainCard">
+      <div class="letter-decoration" style="background:linear-gradient(90deg,${lesson.color},${lesson.color}88)"></div>
+      <span class="letter-emoji-big">${lesson.emoji}</span>
+      <div class="word-display" style="gap:10px">${wordsHTML}</div>
+      <div class="letter-word" style="font-size:16px;margin-top:8px">${lesson.meaning}</div>
+    </div>
+
+    <div class="stella-container" id="stellaBox">
+      <div class="stella-avatar-wrap">
+        <div class="stella-avatar">🦋</div>
+        <div class="stella-speaking-ring"></div>
+      </div>
+      <div class="stella-bubble">
+        <div class="stella-name">✨ STELLA</div>
+        <div class="stella-text" id="stellaText">You're reading a whole sentence!</div>
+        <div class="sound-wave" style="display:none">
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-hear hear" onclick="hearSentence()">🔊 Hear It!</button>
+      <button class="btn-hear speak" onclick="trySentence()" id="btnSpeak" ${!hasMic?'style="display:none"':''}>🎤 Read It!</button>
+    </div>
+
+    <div class="feedback-area" id="feedbackArea">
+      <span class="feedback-emoji" id="feedbackEmoji">🌟</span>
+      <div class="feedback-msg" id="feedbackMsg">Amazing!</div>
+    </div>
+
+    <button class="btn-next" id="btnNext" onclick="completeLesson()">Keep Reading! ➡️</button>
+  `;
+
+  setTimeout(() => {
+    updateStellaText(lesson.teach);
+    stellaSay(
+      `${lesson.teach} Watch as I point to each word. ${lesson.words.join('... ')}. Now let's try together!`,
+      () => {
+        // Animate each word
+        lesson.words.forEach((w, i) => {
+          setTimeout(() => {
+            lesson.words.forEach((ww, j) => {
+              const el = document.getElementById(`word${j}`);
+              if (el) el.classList.toggle('highlight', i === j);
+            });
+          }, i * 700);
+        });
+        setTimeout(() => {
+          lesson.words.forEach((w, i) => {
+            const el = document.getElementById(`word${i}`);
+            if (el) { el.classList.remove('highlight'); el.classList.add('correct'); }
+          });
+          document.getElementById('btnNext').classList.add('show');
+        }, lesson.words.length * 700 + 400);
+      }
+    );
+  }, 400);
+}
+
+function hearSentence() {
+  const lesson = LESSONS[state.lessonIdx];
+  lesson.words.forEach((w, i) => {
+    setTimeout(() => {
+      lesson.words.forEach((ww, j) => {
+        const el = document.getElementById(`word${j}`);
+        if (el) el.classList.toggle('highlight', i === j);
+      });
+    }, i * 600);
+  });
+  stellaSay(`Listen carefully: ${lesson.sentence} ${lesson.meaning}`);
+  updateStellaText(`Follow along: "${lesson.sentence}"`);
+}
+
+function trySentence() {
+  if (!hasMic || !recognition) {
+    showFeedback(true, "📖", "You're reading like a real reader!");
+    state.stars++;
+    save(); updateStars();
+    triggerStarCelebration();
+    document.getElementById('btnNext').classList.add('show');
+    return;
+  }
+  const lesson = LESSONS[state.lessonIdx];
+  const btn = document.getElementById('btnSpeak');
+  if (isRecording) { stopRecording(); return; }
+
+  isRecording = true;
+  btn.classList.add('recording');
+  btn.textContent = '⏹️ Listening...';
+  updateStellaText('Read the sentence out loud! I\'m listening!');
+
+  recognition.onresult = (e) => {
+    isRecording = false;
+    btn.classList.remove('recording');
+    btn.textContent = '🎤 Read It!';
+    const heard = Array.from(e.results[0]).map(r => r.transcript.toLowerCase()).join(' ');
+    const words = lesson.sentence.toLowerCase().replace('.','').split(' ');
+    const matches = words.filter(w => heard.includes(w)).length;
+    const ok = matches >= 1 || heard.length > 0;
+
+    if (ok) {
+      showFeedback(true, "📚", "YOU'RE READING! A real reader!");
+      state.stars += 2;
+      save(); updateStars();
+      triggerStarCelebration();
+      stellaSay(`OH WOW! You read a real sentence, ${state.name}! "${lesson.sentence}" You are an incredible reader! I am SO proud of you!`, () => {
+        document.getElementById('btnNext').classList.add('show');
+      });
+    } else {
+      showFeedback(false, "💛", "Try once more! Point to each word!");
+      stellaSay(`Great try! Point to each word as you say it. "${lesson.sentence}" Try it again!`);
+    }
+  };
+  recognition.onerror = () => {
+    isRecording = false;
+    btn.classList.remove('recording');
+    btn.textContent = '🎤 Read It!';
+    document.getElementById('btnNext').classList.add('show');
+  };
+  recognition.onend = () => {
+    isRecording = false;
+    if (btn) { btn.classList.remove('recording'); btn.textContent = '🎤 Read It!'; }
+  };
+  try { recognition.start(); } catch(e) {}
+}
+
+/* ═══════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════ */
+function updateStellaText(text) {
+  const el = document.getElementById('stellaText');
+  if (el) el.innerHTML = text;
+}
+
+function showFeedback(success, emoji, msg) {
+  const area = document.getElementById('feedbackArea');
+  const emojiEl = document.getElementById('feedbackEmoji');
+  const msgEl = document.getElementById('feedbackMsg');
+  if (!area) return;
+  area.className = `feedback-area show ${success ? 'great' : 'tryagain'}`;
+  emojiEl.textContent = emoji;
+  msgEl.textContent = msg;
+}
+
+function triggerStarCelebration() {
+  const cel = document.getElementById('starCelebration');
+  cel.innerHTML = '';
+  const main = document.createElement('div');
+  main.className = 'big-star-burst';
+  main.textContent = '⭐';
+  cel.appendChild(main);
+
+  // Float stars
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement('div');
+    s.className = 'float-star';
+    s.textContent = ['⭐','🌟','✨','💫'][Math.floor(Math.random() * 4)];
+    s.style.cssText = `left:${20 + Math.random()*60}%;top:${30 + Math.random()*40}%;animation-delay:${Math.random()*0.4}s;`;
+    cel.appendChild(s);
+  }
+
+  cel.classList.add('show');
+  setTimeout(() => {
+    cel.classList.remove('show');
+    cel.innerHTML = '';
+  }, 2000);
+}
+
+function completeLesson() {
+  if (!state.completedLessons.includes(state.lessonIdx)) {
+    state.completedLessons.push(state.lessonIdx);
+    state.stars++;
+  }
+  save();
+
+  if (state.lessonIdx < LESSONS.length - 1) {
+    state.lessonIdx++;
+    save();
+    // Quick celebration before next lesson
+    const lesson = LESSONS[state.lessonIdx - 1];
+    stellaSay(`Wonderful! You learned the letter ${lesson.letter || lesson.word || 'it'}! Let's keep going!`, () => {
+      loadLesson(state.lessonIdx);
+    });
+    updateStellaText(`Great job! Moving to the next lesson!`);
+  } else {
+    showReward('all');
+  }
+}
+
+function nextLesson() {
+  showScreen('learn');
+  loadLesson(state.lessonIdx);
+}
+
+/* ═══════════════════════════════════════
+   REWARD SCREEN
+═══════════════════════════════════════ */
+function showReward(type) {
+  showScreen('reward');
+  spawnConfetti();
+
+  const name = state.name;
+  if (type === 'all') {
+    document.getElementById('rewardTitle').textContent = `Amazing, ${name}!`;
+    document.getElementById('rewardMsg').textContent = `You finished all the lessons! You are a real reader now! 🎉 Come back tomorrow for more!`;
+    state.lessonIdx = 0;
+    save();
+  }
+
+  stellaSay(`Incredible work, ${name}! You are such a wonderful reader! You should be SO proud of yourself! Come back tomorrow and we will learn even more letters together!`);
+}
+
+function spawnConfetti() {
+  const wrap = document.getElementById('rewardConfetti');
+  wrap.innerHTML = '';
+  const cols = ['#fbbf24','#fb7185','#a78bfa','#34d399','#60a5fa','#f97316'];
+  for (let i = 0; i < 80; i++) {
+    const d = document.createElement('div');
+    d.className = 'cf-piece';
+    const s = 8 + Math.random() * 10;
+    d.style.cssText = `left:${Math.random()*100}%;width:${s}px;height:${s}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'3px'};animation-duration:${1.8+Math.random()*2.5}s;animation-delay:${Math.random()*1.2}s;`;
+    wrap.appendChild(d);
+  }
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+// Load voices when ready
+if (synth && synth.onvoiceschanged !== undefined) {
+  synth.onvoiceschanged = () => {};
+}
+
+// Resume saved progress
+if (state.name) {
+  document.getElementById('childName').value = state.name;
+}
+</script>
+</body>
+</html>
